@@ -512,6 +512,18 @@ function the_mighty_lion()
                 localStorage.removeItem("idx");
                 location.reload();
             }
+
+            if (idx == "the_mighty_lion_6" && choice == "2")
+            {
+                document.getElementById("my_text").innerHTML = "You have chosen not to drink from the river.<br>Your fellow warriors have.<br>The river doesn't make them sick because the river comes from a far off glacier.<br>Unfortunately, you cross the river and find no more water sources.<br>You die from dehydration.<br>" + death_level;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.removeItem("character");
+                    localStorage.removeItem("choice");
+                    localStorage.removeItem("idx");
+                    location.reload();
+                });
+            }
         }
     }
 }

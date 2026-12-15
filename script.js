@@ -71,7 +71,7 @@ function volor_savanna_original()
             the_mighty_lion()
         }
 
-        if (character == "the_mighty_terrain")
+        if (character == "the_mighty_lion_terrain")
         {
             the_mighty_lion_terrain()
         }
@@ -130,7 +130,7 @@ function hunter()
 
             if (idx == "hunter_2" && choice == "1")
             {
-                document.getElementById("my_text").innerHTML = "You have chosen to go hunt!<br>You go on a successful hunt that should last your tribe a month.<br>However, you are very tired and because you didn't eat, you have become very sick with malnutrition.<br>Unluckily for you, the tribe's medicine woman is very busy and has a lot of patients to take care of first.<br>Do you wish to wait for her or tough it out?<br><br>1- Wait for her; 2- Tough it out<br>Make your choice " + user_name + ":<br>"
+                document.getElementById("my_text").innerHTML = "You have chosen to go hunt!<br>You go on a successful hunt that should last your tribe a month.<br>However, you are very tired and because you didn't eat, you have become very sick with malnutrition.<br>Unluckily for you, the tribe's medicine woman is very busy and has a lot of patients to take care of first.<br>Do you wish to wait for her or tough it out?<br><br>1- Wait for her; 2- Tough it out<br>Make your choice " + user_name + ":<br>";
                 user_input = document.getElementById("choice_field").value;
                 document.querySelector("form").addEventListener("submit", function(event)
                 {
@@ -499,7 +499,7 @@ function the_mighty_lion()
                 user_input = document.getElementById("choice_field").value;
                 document.querySelector("form").addEventListener("submit", function(event)
                 {
-                    localStorage.setItem("idx", "the_mighty_lion_5");
+                    localStorage.setItem("idx", "the_mighty_lion_6");
                     localStorage.setItem("choice", user_input);
                     location.reload();
                 });
@@ -537,4 +537,45 @@ function the_mighty_lion_terrain()
     let victory_level = localStorage.getItem("victory_level");
     let choice = localStorage.getItem("choice");
     let idx = localStorage.getItem("idx");
+
+    if (choice == null)
+    {
+        document.getElementById("my_text").innerHTML = "You have chosen to drink from the river.<br>Luckily, the water doesn't have any diseases or viruses.<br>You are full.<br>You need to cross the river.<br>However, the river is very deep.<br>You could make a temporary bridge but that would kill vital time to hunt The Mighty Lion.<br>The fastest way to cross the river is to make a raft.<br>What do you do?<br><br>1- Make a bridge; 2- Build a raft<br>Make your choice " + user_name + ":<br>";
+        let user_input = document.getElementById("choice_field").value;
+        if (user_input.length > 0)
+        {
+            localStorage.setItem("idx", "the_mighty_lion_terrain_1");
+            localStorage.setItem("choice", user_input);
+        }
+    }
+
+    else
+    {
+        if (choice.length > 0)
+        {
+            if (idx == "the_mighty_lion_terrain_1" && choice == "1")
+            {
+                document.getElementById("my_text").innerHTML = "You have chosen to make a bridge.<br>Your patience pays off and you get across the river in no time!<br>The path splits in two.<br>Do you travel through the hills or the extreme hills?<br><br>1- Hills; 2- Extreme hills<br>Make your choice " + user_name + ":<br>";
+                user_input = document.getElementById("choice_field").value;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.setItem("idx", "the_mighty_lion_terrain_2");
+                    localStorage.setItem("choice", user_input);
+                    location.reload();
+                });
+            }
+
+            if (idx == "the_mighty_lion_terrain_1" && choice == "2")
+            {
+                document.getElementById("my_text").innerHTML = "You have chosen to build a raft.<br>Unfortunately, the river brings you to the rapids before you are able to reach the other side.<br>The rapids are heading towards a waterfall, so you panic.<br>You throw your paddle into the river.<br>You fall down the waterfall and hit the rocks at the bottom.<br>Your head splits open and you die!<br>" + death_level;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.removeItem("character");
+                    localStorage.removeItem("choice");
+                    localStorage.removeItem("idx");
+                    location.reload();
+                });
+            }
+        }
+    }
 }

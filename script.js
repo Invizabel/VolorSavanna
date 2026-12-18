@@ -576,6 +576,30 @@ function the_mighty_lion_terrain()
                     location.reload();
                 });
             }
+
+            if (idx == "the_mighty_lion_terrain_2" && choice == "1")
+            {
+                document.getElementById("my_text").innerHTML = "You have chosen to go through the hills.<br>You travel through the hills and see The Mighty Lion!<br>What weapon do you want to use?<br><br>1- Knife; 2- Bow and arrows; 3- Spear; 4- Gun<br>Make your choice " + user_name + ":<br>";
+                user_input = document.getElementById("choice_field").value;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.setItem("idx", "the_mighty_lion_terrain_3");
+                    localStorage.setItem("choice", user_input);
+                    location.reload();
+                });
+            }
+
+            if (idx == "the_mighty_lion_terrain_2" && choice == "2")
+            {
+                document.getElementById("my_text").innerHTML = "You have chosen to go through the extreme hills.<br>You freeze to death.<br>" + death_level;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.removeItem("character");
+                    localStorage.removeItem("choice");
+                    localStorage.removeItem("idx");
+                    location.reload();
+                });
+            }
         }
     }
 }

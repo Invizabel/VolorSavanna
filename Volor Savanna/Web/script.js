@@ -600,6 +600,30 @@ function the_mighty_lion_terrain()
                     location.reload();
                 });
             }
+
+            if (idx == "the_mighty_lion_terrain_3" && choice == "1")
+            {
+                document.getElementById("my_text").innerHTML = "You have chosen to use your trusty knife to kill The Mighty Lion!<br>So, " + user_name + " do you kill The Mighty Lion?<br><br>1- Find out!<br>";
+                user_input = document.getElementById("choice_field").value;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.setItem("idx", "the_mighty_lion_terrain_4");
+                    localStorage.setItem("choice", user_input);
+                    location.reload();
+                });
+            }
+
+            if (idx == "the_mighty_lion_terrain_3" && choice == "2")
+            {
+                document.getElementById("my_text").innerHTML = "You have chosen to use your mighty bow and arrows to kill The Mighty Lion!<br>So, " + user_name + " do you kill The Mighty Lion?<br><br>1- Find out!<br>";
+                user_input = document.getElementById("choice_field").value;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.setItem("idx", "the_mighty_lion_terrain_4");
+                    localStorage.setItem("choice", user_input);
+                    location.reload();
+                });
+            }
         }
     }
 }

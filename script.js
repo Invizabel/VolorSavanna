@@ -624,6 +624,54 @@ function the_mighty_lion_terrain()
                     location.reload();
                 });
             }
+
+            if (idx == "the_mighty_lion_terrain_3" && choice == "3")
+            {
+                document.getElementById("my_text").innerHTML = "You have chosen to use your powerful spear to kill The Mighty Lion.<br>So, " + user_name + " do you kill The Mighty Lion?<br><br>1- Find out!<br>";
+                user_input = document.getElementById("choice_field").value;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.setItem("idx", "the_mighty_lion_terrain_4");
+                    localStorage.setItem("choice", user_input);
+                    location.reload();
+                });
+            }
+
+            if (idx == "the_mighty_lion_terrain_3" && choice == "4")
+            {
+                document.getElementById("my_text").innerHTML = "You have chosen to use your overpowered gun to kill The Mighty Lion.<br>Unfortunately, your gun explodes in your face.<br>You die.<br>" + death_level;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.removeItem("character");
+                    localStorage.removeItem("choice");
+                    localStorage.removeItem("idx");
+                    location.reload();
+                });
+            }
+
+            if (idx == "the_mighty_lion_terrain_3" && choice == "1" && rand == 1)
+            {
+                document.getElementById("my_text").innerHTML = "You do not kill The Mighty Lion.<br>Unfortunately, The Mighty Lion eats you!<br>" + death_level;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.removeItem("character");
+                    localStorage.removeItem("choice");
+                    localStorage.removeItem("idx");
+                    location.reload();
+                });
+            }
+
+            if (idx == "the_mighty_lion_terrain_3" && choice == "1" && rand == 2)
+            {
+                document.getElementById("my_text").innerHTML = "You kill The Mighty Lion!<br>Your tribe celebrates!<br>" + victory_level;
+                document.querySelector("form").addEventListener("submit", function(event)
+                {
+                    localStorage.removeItem("character");
+                    localStorage.removeItem("choice");
+                    localStorage.removeItem("idx");
+                    location.reload();
+                });
+            }
         }
     }
 }

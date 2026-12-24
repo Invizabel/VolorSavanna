@@ -649,7 +649,7 @@ function the_mighty_lion_terrain()
                 });
             }
 
-            if (idx == "the_mighty_lion_terrain_3" && choice == "1" && rand == 1)
+            if (idx == "the_mighty_lion_terrain_4" && choice == "1" && rand == 1)
             {
                 document.getElementById("my_text").innerHTML = "You do not kill The Mighty Lion.<br>Unfortunately, The Mighty Lion eats you!<br>" + death_level;
                 document.querySelector("form").addEventListener("submit", function(event)
@@ -661,7 +661,7 @@ function the_mighty_lion_terrain()
                 });
             }
 
-            if (idx == "the_mighty_lion_terrain_3" && choice == "1" && rand == 2)
+            if (idx == "the_mighty_lion_terrain_4" && choice == "1" && rand == 2)
             {
                 document.getElementById("my_text").innerHTML = "You kill The Mighty Lion!<br>Your tribe celebrates!<br>" + victory_level;
                 document.querySelector("form").addEventListener("submit", function(event)
@@ -672,6 +672,64 @@ function the_mighty_lion_terrain()
                     location.reload();
                 });
             }
+        }
+    }
+}
+
+function warrior()
+{
+    let rand = Math.floor(Math.random() * 2 ) + 1;
+
+    let user_name = localStorage.getItem("user_name");
+    let death_level = localStorage.getItem("death_level");
+    let victory_level = localStorage.getItem("victory_level");
+    let choice = localStorage.getItem("choice");
+    let idx = localStorage.getItem("idx");
+
+    if (choice == null)
+    {
+        document.getElementById("my_text").innerHTML = "You have chosen to be a warrior!<br>Do you want to go hunt The Mighty Lion or stay put?<br><br>1- Hunt The Mighty Lion; 2- Stay put<br>Make your choice " + user_name + ":<br>";
+        let user_input = document.getElementById("choice_field").value;
+        if (user_input.length > 0)
+        {
+            localStorage.setItem("idx", "warrior_1");
+            localStorage.setItem("choice", user_input);
+        }
+    }
+
+    else
+    {
+        if (idx == "warrior_1" && choice == "1")
+        {
+            localStorage.setItem("character", "the_mighty_lion");
+            localStorage.removeItem("choice");
+            localStorage.removeItem("idx");
+            location.reload();
+        }
+
+        if (idx == "warrior_1" && choice == "2")
+        {
+            document.getElementById("my_text").innerHTML ="You have chosen to stay put.<br>Without warning a neighboring tribe attacks.<br>Do you choose to get your bow and arrows in your hut, or do you choose to fight them off with your knife on hand?<br><br>1- Go get my bow and arrows; 2- Use my knife<br>Make your choice " + user_name + ":<br>";
+            user_input = document.getElementById("choice_field").value;
+            document.querySelector("form").addEventListener("submit", function(event)
+            {
+                localStorage.setItem("idx", "warrior_2");
+                localStorage.setItem("choice", user_input);
+                location.reload();
+            });
+        }
+
+        if (idx == "warrior_2" && choice == "1")
+        {
+            document.getElementById("my_text").innerHTML = "You have chosen to go get your bow and arrows.<br>Unfortunately, the enemy beats you to it and shoots you on the spot.<br>" + death_level;
+            user_input = document.getElementById("choice_field").value;
+            document.querySelector("form").addEventListener("submit", function(event)
+            {
+                localStorage.removeItem("character");
+                localStorage.removeItem("choice");
+                localStorage.removeItem("idx");
+                location.reload();
+            });
         }
     }
 }
